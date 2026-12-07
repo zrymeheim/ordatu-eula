@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'sha256-IRTKC6mjwsVA3ceNj+An8zYZWlRxrZU1pGPjIiesZmk='">
+<title>Convite do Ordatu Duo</title>
+<link rel="stylesheet" href="../style.css">
+<main>
+<h1>Convite do Ordatu Duo</h1>
+<div id="com" hidden>
+<p>Seu código:</p>
+<h2 id="codigo"></h2>
+<p><button id="copiar" type="button">Copiar código</button></p>
+<p>No celular, abra o Ordatu Duo, entre com sua conta Google, escolha entrar com um convite e cole o código.</p>
+<p><a id="web" rel="noreferrer">Ou abra o Duo no navegador</a></p>
+</div>
+<p id="sem">Este link não tem um código. Peça um convite novo ao seu par.</p>
+</main>
+<script>
+var c = (new URLSearchParams(location.hash.slice(1)).get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+if (c) {
+  var g = c.match(/.{1,4}/g).join('-');
+  document.getElementById('codigo').textContent = g;
+  document.getElementById('web').href = 'https://ordatu-duo.web.app/#code=' + c;
+  document.getElementById('copiar').onclick = function () { navigator.clipboard.writeText(g).then(function () { document.getElementById('copiar').textContent = 'Copiado'; }); };
+  document.getElementById('com').hidden = false;
+  document.getElementById('sem').hidden = true;
+}
+</script>
+</html>
