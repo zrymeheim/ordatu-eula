@@ -4,11 +4,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'sha256-DrsjUj0NEoXpXuofHH1TN6jyjH/b1iELTTf5LeQqlrM='">
 <title>Convite de grupo do Ordatu Car</title>
 <link rel="stylesheet" href="../style.css">
 <main>
 <h1>Convite de grupo do Ordatu Car</h1>
-<p>A entrada em grupo por este link ainda não está disponível no Ordatu Car.</p>
-<p>Avise quem enviou o convite. Para falar com o suporte, escreva para tabulacar@gmail.com.</p>
+<p>No Ordatu Car, abra a aba Grupo, cole este link em "Link do convite" e toque em "Entrar no grupo".</p>
+<p><button id="copiar" type="button" hidden>Copiar link do convite</button></p>
+<p>Se o campo não aparecer, atualize o app. Se ainda assim não aparecer, a sua versão não permite entrar em grupo. Suporte: tabulacar@gmail.com.</p>
 </main>
+<script>
+if (new URLSearchParams(location.search).get('invite')) {
+  var b = document.getElementById('copiar');
+  b.hidden = false;
+  b.onclick = function () { navigator.clipboard.writeText(location.href).then(function () { b.textContent = 'Copiado'; }); };
+}
+</script>
 </html>
